@@ -195,7 +195,7 @@
     }
 
     @keyframes pulse {
-      0%, 100% { box-shadow: 0 18px 40px rgba(0, 0, 0, 0.85), 0 0 30px rgba(249, 250, 251, 0.2); }
+      0%, 100 { box-shadow: 0 18px 40px rgba(0, 0, 0, 0.85), 0 0 30px rgba(249, 250, 251, 0.2); }
       50% { box-shadow: 0 18px 40px rgba(0, 0, 0, 0.85), 0 0 60px rgba(249, 250, 251, 0.4); }
     }
 
@@ -926,7 +926,7 @@
             type="button"
             data-plan="Zero Delay Pack"
             data-price="9.99"
-            data-pay-link="https://buy.stripe.com/test_7sY6oHevS2KUeHB1KHa7C01"
+            data-pay-link="https://buy.stripe.com/dRm6oIehw4Yn8bJ8jl2wU00"
           >
             Choose Zero Delay Pack
           </button>
@@ -971,7 +971,7 @@
             type="button"
             data-plan="PC Performance Tweaks"
             data-price="19.99"
-            data-pay-link="file:///C:/Users/skvid/ZeroDelaySuite/PCPerformanceApp/bin/Release/Final/PCPerformanceTweaks.exe"
+            data-pay-link="https://buy.stripe.com/eVq3cwb5k76vajR7fh2wU01"
           >
             Choose Performance Tweaks
           </button>
@@ -1015,7 +1015,7 @@
           <button
             type="button"
             data-plan="Full Manual Tweaks"
-            data-pay-link="https://buy.stripe.com/test_28E9AT87u85earl0GDa7C03"
+            data-pay-link="https://buy.stripe.com/28EdRab5k4Yn63BfLN2wU02"
           >
             Unlock Full Manual Tweaks
           </button>
@@ -1118,7 +1118,7 @@
             class="discord-link"
             style="display: inline-block; margin-top: 8px; font-size: 1rem;"
           >
-            Download Fast Tweaks →
+            Download Fast Tweaks → 
           </a>
         </div>
       </div>
@@ -1143,7 +1143,7 @@
                 rel="noreferrer"
                 class="discord-link"
               >
-                Pay securely here →
+                Pay securely here → 
               </a>
             </p>
 
@@ -1374,7 +1374,7 @@
     detailChooseButton.addEventListener("click", () => {
       if (!currentPlan) return;
 
-      // If it's PC Performance Tweaks, open the app directly
+      // If it's PC Performance Tweaks, open the app directly (kept for compatibility; won't trigger now)
       if (currentPlan === "PC Performance Tweaks" && currentPayLink.startsWith("file://")) {
         window.location.href = currentPayLink;
         return;
@@ -1395,7 +1395,7 @@
         currentPayLink = btn.getAttribute("data-pay-link") || "#";
         isFree = btn.getAttribute("data-is-free") === "true";
 
-        // If it's PC Performance Tweaks, open the app directly
+        // If it's PC Performance Tweaks, open the app directly (kept for compatibility; won't trigger now)
         if (currentPlan === "PC Performance Tweaks" && currentPayLink.startsWith("file://")) {
           window.location.href = currentPayLink;
           return;
