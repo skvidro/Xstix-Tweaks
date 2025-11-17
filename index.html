@@ -1,0 +1,1472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Xstix Tweaks – Tweaks Packs</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <!-- EmailJS SDK -->
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+        sans-serif;
+    }
+
+    body {
+      background: radial-gradient(circle at top, #111111, #000000);
+      color: #f9fafb;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .page {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 24px 16px 40px;
+    }
+
+    /* TOP NAVBAR */
+    .top-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 10px 12px;
+      border-radius: 999px;
+      background: rgba(15, 15, 15, 0.9);
+      border: 1px solid rgba(55, 65, 81, 0.9);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.8);
+      margin-bottom: 24px;
+      position: sticky;
+      top: 12px;
+      z-index: 30;
+      backdrop-filter: blur(12px);
+    }
+
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-size: 0.9rem;
+      color: #e5e7eb;
+    }
+
+    .nav-brand-mark {
+      width: 22px;
+      height: 22px;
+      border-radius: 7px;
+      background: radial-gradient(circle at 30% 30%, #f9fafb, #4b5563);
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.8);
+    }
+
+    .nav-brand-mark::before,
+    .nav-brand-mark::after {
+      content: "";
+      position: absolute;
+      width: 140%;
+      height: 22%;
+      background: linear-gradient(90deg, #f9fafb, #9ca3af);
+      border-radius: 999px;
+    }
+
+    .nav-brand-mark::before {
+      transform: rotate(45deg);
+    }
+
+    .nav-brand-mark::after {
+      transform: rotate(-45deg);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      font-size: 0.82rem;
+    }
+
+    .nav-links a {
+      color: #d1d5db;
+      text-decoration: none;
+      padding: 4px 6px;
+      border-radius: 999px;
+      transition: background 0.15s ease-out, color 0.15s ease-out;
+      cursor: pointer;
+    }
+
+    .nav-links a:hover {
+      background: rgba(31, 41, 55, 0.9);
+      color: #f9fafb;
+    }
+
+    .nav-cta {
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.9);
+      background: linear-gradient(135deg, #111827, #020617);
+      color: #f9fafb;
+      font-size: 0.8rem;
+      text-decoration: none;
+    }
+
+    .nav-cta:hover {
+      background: #020617;
+    }
+
+    @media (max-width: 640px) {
+      .top-nav {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+      }
+      .nav-links {
+        width: 100%;
+        justify-content: space-between;
+      }
+    }
+
+    /* LOGO / HERO */
+    header {
+      text-align: center;
+      margin-bottom: 40px;
+      position: relative;
+    }
+
+    /* Animated background particles */
+    .particles {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .particle {
+      position: absolute;
+      width: 3px;
+      height: 3px;
+      background: rgba(249, 250, 251, 0.3);
+      border-radius: 50%;
+      animation: float 8s infinite ease-in-out;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0) translateX(0); opacity: 0; }
+      10% { opacity: 0.5; }
+      50% { transform: translateY(-100px) translateX(30px); opacity: 0.8; }
+      90% { opacity: 0.5; }
+    }
+
+    .particle:nth-child(2) { animation-delay: 1s; left: 20%; }
+    .particle:nth-child(3) { animation-delay: 2s; left: 40%; }
+    .particle:nth-child(4) { animation-delay: 3s; left: 60%; }
+    .particle:nth-child(5) { animation-delay: 4s; left: 80%; }
+
+    .logo-wrap {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .logo-mark {
+      width: 72px;
+      height: 72px;
+      border-radius: 22px;
+      background: radial-gradient(circle at 30% 30%, #f9fafb, #4b5563);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.85), 0 0 60px rgba(249, 250, 251, 0.2);
+      position: relative;
+      overflow: hidden;
+      animation: pulse 3s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { box-shadow: 0 18px 40px rgba(0, 0, 0, 0.85), 0 0 30px rgba(249, 250, 251, 0.2); }
+      50% { box-shadow: 0 18px 40px rgba(0, 0, 0, 0.85), 0 0 60px rgba(249, 250, 251, 0.4); }
+    }
+
+    .logo-mark::before,
+    .logo-mark::after {
+      content: "";
+      position: absolute;
+      width: 120%;
+      height: 18%;
+      background: linear-gradient(90deg, #f9fafb, #9ca3af);
+      border-radius: 999px;
+    }
+
+    .logo-mark::before {
+      transform: rotate(45deg);
+    }
+
+    .logo-mark::after {
+      transform: rotate(-45deg);
+    }
+
+    .logo-text {
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #e5e7eb;
+    }
+
+    .logo-subtitle {
+      font-size: 0.78rem;
+      color: #9ca3af;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
+
+    header h1 {
+      font-size: clamp(1.8rem, 3.5vw, 2.4rem);
+      font-weight: 700;
+      margin-bottom: 10px;
+      position: relative;
+      z-index: 1;
+      animation: fadeInUp 1s ease-out;
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    header p {
+      font-size: 0.98rem;
+      color: #d1d5db;
+      max-width: 600px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+      animation: fadeInUp 1s ease-out 0.2s backwards;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(15, 23, 42, 0.85);
+      border-radius: 999px;
+      padding: 4px 12px 4px 4px;
+      border: 1px solid rgba(75, 85, 99, 0.7);
+      margin-bottom: 14px;
+      font-size: 0.75rem;
+      color: #e5e7eb;
+      position: relative;
+      z-index: 1;
+      animation: fadeInUp 1s ease-out 0.1s backwards;
+    }
+
+    .badge span.icon {
+      display: inline-flex;
+      width: 22px;
+      height: 22px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 30% 30%, #f9fafb, #6b7280);
+      align-items: center;
+      justify-content: center;
+      color: #020617;
+      font-weight: 700;
+      font-size: 0.8rem;
+    }
+
+    /* PRODUCT GRID */
+    .plans-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    @media (max-width: 900px) {
+      .plans-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      .plans-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .plan {
+      background: rgba(15, 15, 15, 0.96);
+      border-radius: 18px;
+      padding: 18px 18px 20px;
+      border: 1px solid rgba(75, 85, 99, 0.8);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.85);
+      transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+      animation: fadeInUp 0.6s ease-out backwards;
+    }
+
+    .plan:nth-child(1) { animation-delay: 0.1s; }
+    .plan:nth-child(2) { animation-delay: 0.2s; }
+    .plan:nth-child(3) { animation-delay: 0.3s; }
+    .plan:nth-child(4) { animation-delay: 0.4s; }
+
+    .plan:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.9);
+      border-color: rgba(156, 163, 175, 0.9);
+    }
+
+    .plan.popular {
+      border-color: #e5e7eb;
+      background: radial-gradient(circle at top left, #1f2933 0, #050505 55%);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .plan.popular::before {
+      content: "Most Popular";
+      position: absolute;
+      top: 10px;
+      right: 12px;
+      font-size: 0.66rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(55, 65, 81, 0.9);
+      border: 1px solid rgba(209, 213, 219, 0.9);
+      color: #f9fafb;
+    }
+
+    .plan-header {
+      margin-bottom: 14px;
+    }
+
+    .plan-title {
+      font-size: 1rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .plan-tag {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 2px 7px;
+      border-radius: 999px;
+      border: 1px solid rgba(156, 163, 175, 0.9);
+      color: #e5e7eb;
+    }
+
+    .plan-desc {
+      font-size: 0.82rem;
+      color: #d1d5db;
+      min-height: 40px;
+    }
+
+    .price {
+      margin-top: 10px;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: baseline;
+      gap: 4px;
+      color: #f9fafb;
+    }
+
+    .price span.amount {
+      font-size: 1.7rem;
+      font-weight: 700;
+    }
+
+    .price span.currency {
+      font-size: 0.85rem;
+      color: #e5e7eb;
+    }
+
+    .price span.period {
+      font-size: 0.78rem;
+      color: #9ca3af;
+    }
+
+    .features {
+      list-style: none;
+      margin-top: 6px;
+      margin-bottom: 10px;
+      font-size: 0.78rem;
+      color: #e5e7eb;
+    }
+
+    .features li {
+      display: flex;
+      align-items: flex-start;
+      gap: 6px;
+      margin-bottom: 5px;
+    }
+
+    .features span.check {
+      margin-top: 2px;
+      font-size: 0.8rem;
+      color: #e5e7eb;
+    }
+
+    .plan button {
+      width: 100%;
+      border: none;
+      border-radius: 999px;
+      padding: 8px 0;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      background: #111827;
+      color: #e5e7eb;
+      border: 1px solid rgba(107, 114, 128, 0.9);
+      transition: all 0.18s ease-out;
+    }
+
+    .plan button:hover {
+      background: #020617;
+      transform: translateY(-1px);
+      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.8);
+    }
+
+    .plan.popular button {
+      background: linear-gradient(135deg, #f9fafb, #9ca3af);
+      border-color: transparent;
+      color: #020617;
+    }
+
+    .plan.popular button:hover {
+      filter: brightness(1.05);
+      transform: translateY(-1px);
+      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.9);
+    }
+
+    .more-link {
+      display: inline-block;
+      margin-top: 8px;
+      font-size: 0.78rem;
+      color: #9ca3af;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .more-link:hover {
+      color: #e5e7eb;
+      text-decoration: underline;
+    }
+
+    /* SINGLE PRODUCT DETAIL VIEW */
+    .details-section {
+      margin-top: 32px;
+    }
+
+    .details-card {
+      background: rgba(15, 15, 15, 0.95);
+      border-radius: 16px;
+      padding: 18px 18px 20px;
+      border: 1px solid rgba(75, 85, 99, 0.9);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.75);
+    }
+
+    .details-card h2 {
+      font-size: 1.4rem;
+      margin-bottom: 8px;
+    }
+
+    .details-price {
+      font-size: 0.9rem;
+      color: #9ca3af;
+      margin-bottom: 12px;
+    }
+
+    .details-card p {
+      font-size: 0.86rem;
+      color: #d1d5db;
+      margin-bottom: 10px;
+      line-height: 1.5;
+    }
+
+    .details-card ul {
+      font-size: 0.84rem;
+      color: #e5e7eb;
+      padding-left: 18px;
+      margin-bottom: 10px;
+    }
+
+    .details-card li {
+      margin-bottom: 4px;
+    }
+
+    .detail-actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 8px;
+      flex-wrap: wrap;
+    }
+
+    .back-button,
+    .detail-choose-button {
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      border: 1px solid rgba(107, 114, 128, 0.9);
+      cursor: pointer;
+    }
+
+    .back-button {
+      background: transparent;
+      color: #e5e7eb;
+    }
+
+    .back-button:hover {
+      background: rgba(15, 23, 42, 0.9);
+    }
+
+    .detail-choose-button {
+      background: linear-gradient(135deg, #f9fafb, #9ca3af);
+      color: #020617;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.9);
+    }
+
+    .detail-choose-button:hover {
+      filter: brightness(1.05);
+    }
+
+    footer {
+      margin-top: 26px;
+      text-align: center;
+      font-size: 0.75rem;
+      color: #9ca3af;
+    }
+
+    /* HOME PAGE SECTION */
+    .home-section {
+      min-height: 60vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 60px 20px;
+      position: relative;
+    }
+
+    .home-hero {
+      max-width: 800px;
+      animation: fadeInUp 1s ease-out;
+    }
+
+    .home-hero h2 {
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      margin-bottom: 20px;
+      background: linear-gradient(135deg, #f9fafb, #9ca3af);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      line-height: 1.2;
+    }
+
+    .home-hero p {
+      font-size: 1.2rem;
+      color: #d1d5db;
+      margin-bottom: 40px;
+      line-height: 1.6;
+    }
+
+    .home-cta {
+      display: inline-block;
+      background: linear-gradient(135deg, #f9fafb, #9ca3af);
+      color: #020617;
+      padding: 16px 48px;
+      border-radius: 999px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 1.1rem;
+      transition: transform 0.3s, box-shadow 0.3s;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.9);
+    }
+
+    .home-cta:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 16px 36px rgba(249, 250, 251, 0.2);
+    }
+
+    .home-features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 30px;
+      margin-top: 80px;
+      max-width: 900px;
+    }
+
+    .home-feature {
+      padding: 30px;
+      background: rgba(15, 15, 15, 0.6);
+      border-radius: 16px;
+      border: 1px solid rgba(75, 85, 99, 0.5);
+      transition: transform 0.3s, border-color 0.3s;
+      animation: fadeInUp 0.8s ease-out backwards;
+    }
+
+    .home-feature:nth-child(1) { animation-delay: 0.2s; }
+    .home-feature:nth-child(2) { animation-delay: 0.3s; }
+    .home-feature:nth-child(3) { animation-delay: 0.4s; }
+
+    .home-feature:hover {
+      transform: translateY(-5px);
+      border-color: rgba(156, 163, 175, 0.8);
+    }
+
+    .home-feature-icon {
+      font-size: 2.5rem;
+      margin-bottom: 15px;
+    }
+
+    .home-feature h3 {
+      font-size: 1.3rem;
+      margin-bottom: 10px;
+      color: #f9fafb;
+    }
+
+    .home-feature p {
+      font-size: 0.95rem;
+      color: #d1d5db;
+      line-height: 1.5;
+    }
+
+    /* MODAL STYLES */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.7);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 50;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      width: 100%;
+      max-width: 420px;
+      background: #050505;
+      border-radius: 18px;
+      padding: 20px 18px 18px;
+      border: 1px solid rgba(107, 114, 128, 0.9);
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.9);
+      color: #e5e7eb;
+      position: relative;
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .modal-title {
+      font-size: 1rem;
+      font-weight: 600;
+    }
+
+    .modal-close {
+      background: transparent;
+      border: none;
+      color: #9ca3af;
+      font-size: 1.2rem;
+      cursor: pointer;
+    }
+
+    .modal-plan-name {
+      font-weight: 600;
+      color: #f9fafb;
+    }
+
+    .modal-body {
+      font-size: 0.9rem;
+      margin-bottom: 10px;
+      color: #d1d5db;
+    }
+
+    .modal label {
+      display: block;
+      font-size: 0.8rem;
+      margin-bottom: 4px;
+      color: #e5e7eb;
+    }
+
+    .modal input[type="email"] {
+      width: 100%;
+      padding: 7px 10px;
+      border-radius: 8px;
+      border: 1px solid #4b5563;
+      background: #020617;
+      color: #f9fafb;
+      font-size: 0.85rem;
+      margin-bottom: 8px;
+    }
+
+    .modal small {
+      font-size: 0.75rem;
+      color: #9ca3af;
+    }
+
+    .modal button[type="submit"] {
+      margin-top: 10px;
+      width: 100%;
+      border: none;
+      border-radius: 999px;
+      padding: 8px 0;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      background: linear-gradient(135deg, #f9fafb, #9ca3af);
+      color: #020617;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.9);
+    }
+
+    .modal-steps {
+      font-size: 0.8rem;
+      color: #e5e7eb;
+      margin-top: 8px;
+      line-height: 1.4;
+    }
+
+    .modal-steps strong {
+      color: #f9fafb;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .discord-link {
+      color: #60a5fa;
+      text-decoration: none;
+    }
+
+    .discord-link:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <!-- TOP NAV -->
+    <nav class="top-nav">
+      <div class="nav-brand">
+        <div class="nav-brand-mark"></div>
+        <span>Xstix Tweaks</span>
+      </div>
+      <div class="nav-links">
+        <a href="#home">Home</a>
+        <a href="#products">Products</a>
+        <a id="navFreeDownload">Free Download</a>
+        <a href="#contact">Contact</a>
+        <a href="#products" class="nav-cta">Shop Now</a>
+      </div>
+    </nav>
+
+    <header id="home">
+      <div class="particles">
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+      </div>
+      <div class="logo-wrap">
+        <div class="logo-mark"></div>
+        <div class="logo-text">Xstix Tweaks</div>
+        <div class="logo-subtitle">PC Optimization Suite</div>
+      </div>
+
+      <div class="badge">
+        <span class="icon">⚡</span>
+        <span>Black &amp; grey tweak packs for serious performance tuning</span>
+      </div>
+
+      <h1>Choose Your Xstix Tweaks Pack</h1>
+      <p>
+        Pick the level of control you want — from fast presets to full manual tweaking.
+      </p>
+    </header>
+
+    <main>
+      <!-- HOME PAGE SECTION -->
+      <section id="homeSection" class="home-section">
+        <div class="home-hero">
+          <h2>Unlock Your PC's True Potential</h2>
+          <p>
+            Professional-grade Windows optimization tools designed for gamers,
+            streamers, and power users who demand maximum performance.
+          </p>
+          <a href="#products" class="home-cta" id="explorePacksBtn">Explore Tweak Packs</a>
+        </div>
+
+        <div class="home-features">
+          <div class="home-feature">
+            <div class="home-feature-icon">⚡</div>
+            <h3>Lightning Fast</h3>
+            <p>Reduce system latency and boost responsiveness for competitive gaming.</p>
+          </div>
+          <div class="home-feature">
+            <div class="home-feature-icon">🛡️</div>
+            <h3>Safe & Reversible</h3>
+            <p>All tweaks can be undone. Automatic backups keep your system protected.</p>
+          </div>
+          <div class="home-feature">
+            <div class="home-feature-icon">🎯</div>
+            <h3>Expert Tuned</h3>
+            <p>Carefully crafted presets based on real-world performance testing.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- PRODUCT GRID (shown first) -->
+      <section id="productsGrid" class="plans-grid hidden">
+        <!-- Fast Tweaks (Free) -->
+        <article class="plan">
+          <div class="plan-header">
+            <div class="plan-title">
+              Fast Tweaks
+              <span class="plan-tag">Free</span>
+            </div>
+            <p class="plan-desc">
+              Basic one‑click optimizations to speed up your system without
+              touching advanced settings.
+            </p>
+          </div>
+
+          <div class="price">
+            <span class="currency">$</span>
+            <span class="amount">0</span>
+            <span class="period">forever</span>
+          </div>
+
+          <ul class="features">
+            <li>
+              <span class="check">✔</span>
+              <span>Safe preset for everyday users</span>
+            </li>
+            <li>
+              <span class="check">✔</span>
+              <span>Quick startup &amp; background cleanup</span>
+            </li>
+            <li>
+              <span class="check">✔</span>
+              <span>No risk tweaks – can be reverted</span>
+            </li>
+          </ul>
+
+          <button type="button" id="freePackButton" data-plan="Fast Tweaks" data-is-free="true">Get Fast Tweaks</button>
+          <span class="more-link" data-detail-plan="Fast Tweaks">More details</span>
+        </article>
+
+        <!-- Zero Delay Pack ($9.99) -->
+        <article class="plan popular">
+          <div class="plan-header">
+            <div class="plan-title">
+              Zero Delay Pack
+            </div>
+            <p class="plan-desc">
+              Latency and responsiveness tweaks for gaming and real‑time apps.
+            </p>
+          </div>
+
+          <div class="price">
+            <span class="currency">$</span>
+            <span class="amount">9.99</span>
+            <span class="period">one-time</span>
+          </div>
+
+          <ul class="features">
+            <li>
+              <span class="check">✔</span>
+              <span>Input lag and network latency optimizations</span>
+            </li>
+            <li>
+              <span class="check">✔</span>
+              <span>System timer &amp; scheduler tuning</span>
+            </li>
+            <li>
+              <span class="check">✔</span>
+              <span>Gaming‑oriented power profile</span>
+            </li>
+          </ul>
+
+          <!-- Zero Delay Pack requires payment -->
+          <button
+            type="button"
+            data-plan="Zero Delay Pack"
+            data-price="9.99"
+            data-pay-link="https://buy.stripe.com/test_7sY6oHevS2KUeHB1KHa7C01"
+          >
+            Choose Zero Delay Pack
+          </button>
+          <span class="more-link" data-detail-plan="Zero Delay Pack">More details</span>
+        </article>
+
+        <!-- PC Performance Tweaks ($19.99) -->
+        <article class="plan">
+          <div class="plan-header">
+            <div class="plan-title">
+              PC Performance Tweaks
+            </div>
+            <p class="plan-desc">
+              Deeper performance tuning for CPU, memory, and disk to get the
+              most out of your hardware.
+            </p>
+          </div>
+
+          <div class="price">
+            <span class="currency">$</span>
+            <span class="amount">19.99</span>
+            <span class="period">one-time</span>
+          </div>
+
+          <ul class="features">
+            <li>
+              <span class="check">✔</span>
+              <span>Advanced CPU &amp; core parking tweaks</span>
+            </li>
+            <li>
+              <span class="check">✔</span>
+              <span>RAM &amp; background service optimization</span>
+            </li>
+            <li>
+              <span class="check">✔</span>
+              <span>Disk &amp; filesystem performance presets</span>
+            </li>
+          </ul>
+
+          <!-- PC Performance Tweaks payment link -->
+          <button
+            type="button"
+            data-plan="PC Performance Tweaks"
+            data-price="19.99"
+            data-pay-link="file:///C:/Users/skvid/ZeroDelaySuite/PCPerformanceApp/bin/Release/Final/PCPerformanceTweaks.exe"
+          >
+            Choose Performance Tweaks
+          </button>
+          <span class="more-link" data-detail-plan="PC Performance Tweaks">More details</span>
+        </article>
+
+        <!-- Full Manual Tweaks ($49.99) -->
+        <article class="plan">
+          <div class="plan-header">
+            <div class="plan-title">
+              Full Manual Tweaks
+            </div>
+            <p class="plan-desc">
+              Complete control with expert‑level tweak access, presets, and
+              backup tools for power users.
+            </p>
+          </div>
+
+          <div class="price">
+            <span class="currency">$</span>
+            <span class="amount">49.99</span>
+            <span class="period">one-time</span>
+          </div>
+
+          <ul class="features">
+            <li>
+              <span class="check">✔</span>
+              <span>Full manual access to all tweak modules</span>
+            </li>
+            <li>
+              <span class="check">✔</span>
+              <span>Create &amp; save your own profiles</span>
+            </li>
+            <li>
+              <span class="check">✔</span>
+              <span>Automatic backup &amp; restore of settings</span>
+            </li>
+          </ul>
+
+          <!-- Full Manual Tweaks payment link -->
+          <button
+            type="button"
+            data-plan="Full Manual Tweaks"
+            data-pay-link="https://buy.stripe.com/test_28E9AT87u85earl0GDa7C03"
+          >
+            Unlock Full Manual Tweaks
+          </button>
+          <span class="more-link" data-detail-plan="Full Manual Tweaks">More details</span>
+        </article>
+      </section>
+
+      <!-- SINGLE PRODUCT DETAIL (hidden until you click a product) -->
+      <section id="productDetail" class="details-section hidden">
+        <article class="details-card">
+          <h2 id="detailTitle"></h2>
+          <p class="details-price" id="detailPrice"></p>
+          <p id="detailIntro"></p>
+          <ul id="detailList"></ul>
+          <p id="detailOutro"></p>
+
+          <div class="detail-actions">
+            <button class="back-button" id="backToProducts">← Back to all packs</button>
+            <button class="detail-choose-button" id="detailChooseButton">
+              Choose this pack
+            </button>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <footer id="contact" style="margin-top: 40px; padding: 30px 20px; text-align: center; border-top: 1px solid rgba(75, 85, 99, 0.5);">
+      <h3 style="font-size: 1.2rem; margin-bottom: 16px; color: #f9fafb;">Contact Us</h3>
+      <p style="font-size: 0.9rem; color: #d1d5db; margin-bottom: 12px;">
+        Have questions? Need support? Get in touch!
+      </p>
+      <div style="margin-bottom: 20px;">
+        <p style="font-size: 0.88rem; color: #e5e7eb; margin-bottom: 8px;">
+          📧 Email: <a href="mailto:skvidro0@gmail.com" style="color: #60a5fa; text-decoration: none;">skvidro0@gmail.com</a>
+        </p>
+        <p style="font-size: 0.88rem; color: #e5e7eb; margin-bottom: 8px;">
+          📞 Phone: <a href="tel:26446003" style="color: #60a5fa; text-decoration: none;">26446003</a>
+        </p>
+        <p style="font-size: 0.88rem; color: #e5e7eb;">
+          💬 Discord: <a href="https://discord.gg/DYyh8xNp" target="_blank" rel="noreferrer" style="color: #60a5fa; text-decoration: none;">https://discord.gg/DYyh8xNp</a>
+        </p>
+      </div>
+      <p style="font-size: 0.75rem; color: #9ca3af;">All tweak packs are designed to be reversible. Always create a backup before applying system changes.</p>
+    </footer>
+  </div>
+
+  <!-- MODAL: email + payment + Discord instructions -->
+  <div class="modal-backdrop" id="checkoutModal">
+    <div class="modal">
+      <div class="modal-header">
+        <div class="modal-title">Get Your Pack</div>
+        <button class="modal-close" id="closeModal" aria-label="Close">&times;</button>
+      </div>
+
+      <div id="checkoutStepForm">
+        <div class="modal-body">
+          <p>
+            You chose: <span class="modal-plan-name" id="selectedPlanName"></span>
+          </p>
+          <p style="margin-top: 6px; font-size: 0.83rem;">
+            Enter your email so we can match your payment and Discord account.
+          </p>
+        </div>
+
+        <form id="checkoutForm">
+          <label for="emailInput">Email</label>
+          <input
+            id="emailInput"
+            name="email"
+            type="email"
+            required
+            placeholder="you@example.com"
+          />
+          <small>We’ll use this to confirm your payment and give you the Discord role.</small>
+          <button type="submit">Continue</button>
+        </form>
+      </div>
+
+      <!-- Free Pack Download Step -->
+      <div id="checkoutStepFree" class="hidden">
+        <div class="modal-body">
+          <p style="font-size: 1rem; margin-bottom: 12px;">
+            <strong>✅ Success!</strong>
+          </p>
+          <p>
+            Thanks for signing up with <strong id="freeEmail"></strong>!
+          </p>
+          <p style="margin-top: 12px;">
+            Your <strong>Fast Tweaks</strong> pack has been sent to your email.
+            Check your inbox (and spam folder) for the download link.
+          </p>
+          <p style="margin-top: 12px; font-size: 0.85rem; color: #9ca3af;">
+            You can also download it directly:
+          </p>
+          <!-- TODO: replace with your actual download link for the free pack -->
+          <a
+            href="https://your-download-link.com/fast-tweaks.zip"
+            target="_blank"
+            rel="noreferrer"
+            class="discord-link"
+            style="display: inline-block; margin-top: 8px; font-size: 1rem;"
+          >
+            Download Fast Tweaks →
+          </a>
+        </div>
+      </div>
+
+      <!-- Paid Pack Discord Instructions -->
+      <div id="checkoutStepDiscord" class="hidden">
+        <div class="modal-body">
+          <p>
+            Thanks! For <span class="modal-plan-name" id="confirmPlanName"></span>
+            with email
+            <strong id="confirmEmail"></strong>:
+          </p>
+          <div class="modal-steps" style="margin-top: 10px;">
+            <p>
+              <strong>1.</strong> Pay securely for
+              <span id="confirmPlanNameCopy"></span>
+              using debit/credit card, Apple Pay, Google Pay, or PayPal:<br />
+              <a
+                id="payLink"
+                href="#"
+                target="_blank"
+                rel="noreferrer"
+                class="discord-link"
+              >
+                Pay securely here →
+              </a>
+            </p>
+
+            <p style="margin-top: 6px;">
+              <strong>2.</strong> After paying, join the Discord server:<br />
+              <a
+                href="https://discord.gg/DYyh8xNp"
+                target="_blank"
+                rel="noreferrer"
+                class="discord-link"
+              >
+                https://discord.gg/DYyh8xNp
+              </a>
+            </p>
+
+            <p style="margin-top: 6px;">
+              <strong>3.</strong> Open a ticket or DM
+              <!-- TODO: replace with your real Discord username -->
+              <strong>@YourDiscordName</strong> and send:<br />
+              • Your email: <span id="confirmEmailCopy"></span><br />
+              • The pack name: <span id="confirmPlanNameCopy"></span><br />
+              • Proof of payment (screenshot / transaction ID)
+            </p>
+
+            <p style="margin-top: 6px;">
+              <strong>4.</strong> We'll give you the correct role and send you the Xstix Tweaks app.
+            </p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    // Initialize EmailJS
+    // TODO: Replace these with your actual EmailJS credentials from https://www.emailjs.com/
+    (function() {
+      emailjs.init({
+        publicKey: "YOUR_PUBLIC_KEY", // Get this from EmailJS dashboard
+      });
+    })();
+
+    const modalBackdrop = document.getElementById("checkoutModal");
+    const closeModalBtn = document.getElementById("closeModal");
+    const checkoutForm = document.getElementById("checkoutForm");
+    const checkoutStepForm = document.getElementById("checkoutStepForm");
+    const checkoutStepFree = document.getElementById("checkoutStepFree");
+    const checkoutStepDiscord = document.getElementById("checkoutStepDiscord");
+
+    const selectedPlanNameSpan = document.getElementById("selectedPlanName");
+    const confirmPlanNameSpan = document.getElementById("confirmPlanName");
+    const confirmPlanNameCopySpan = document.getElementById("confirmPlanNameCopy");
+    const confirmEmailSpan = document.getElementById("confirmEmail");
+    const confirmEmailCopySpan = document.getElementById("confirmEmailCopy");
+    const freeEmailSpan = document.getElementById("freeEmail");
+    const emailInput = document.getElementById("emailInput");
+    const payLink = document.getElementById("payLink");
+
+    const productsGrid = document.getElementById("productsGrid");
+    const productDetailSection = document.getElementById("productDetail");
+    const detailTitle = document.getElementById("detailTitle");
+    const detailPrice = document.getElementById("detailPrice");
+    const detailIntro = document.getElementById("detailIntro");
+    const detailList = document.getElementById("detailList");
+    const detailOutro = document.getElementById("detailOutro");
+    const backToProductsBtn = document.getElementById("backToProducts");
+    const detailChooseButton = document.getElementById("detailChooseButton");
+
+    const navFreeDownload = document.getElementById("navFreeDownload");
+    const navHomeLink = document.querySelector('.nav-links a[href="#home"]');
+    const navProductsLink = document.querySelector('.nav-links a[href="#products"]');
+    const explorePacksBtn = document.getElementById("explorePacksBtn");
+    const homeSection = document.getElementById("homeSection");
+
+    let currentPlan = "";
+    let currentPayLink = "";
+    let isFree = false;
+
+    const PRODUCT_DETAILS = {
+      "Fast Tweaks": {
+        title: "Fast Tweaks (Free)",
+        price: "$0 – Free forever",
+        intro:
+          "Fast Tweaks is the starter preset for users who just want their PC to feel smoother without touching anything risky. It focuses on safe, reversible changes that work on almost any setup.",
+        bullets: [
+          "Turns off unnecessary background apps that slow down your boot.",
+          "Lightly cleans up temporary files and cached junk.",
+          "Adjusts power and performance settings for a snappy feel."
+        ],
+        outro:
+          "Ideal for users who are new to tweaking and just want a quick boost with minimal effort."
+      },
+      "Zero Delay Pack": {
+        title: "Zero Delay Pack",
+        price: "$9.99 – One-time",
+        intro:
+          "Zero Delay Pack is focused on responsiveness: lower input delay, smoother camera movement, and better network consistency in games.",
+        bullets: [
+          "Optimizes system timers and scheduler for real-time response.",
+          "Reduces background noise that can cause random lag spikes.",
+          "Tunes network stack options for more stable pings.",
+          "Includes a gaming power profile for consistent frame times."
+        ],
+        outro:
+          "If you care about how instant your mouse and keyboard feel in shooters or competitive games, this pack is for you."
+      },
+      "PC Performance Tweaks": {
+        title: "PC Performance Tweaks",
+        price: "$19.99 – One-time",
+        intro:
+          "PC Performance Tweaks goes deeper into Windows and system behavior to pull more performance out of your hardware without overclocking.",
+        bullets: [
+          "Adjusts CPU core parking and boost behavior for your workload.",
+          "Optimizes services and scheduled tasks that waste resources.",
+          "Improves disk and filesystem settings for faster load times.",
+          "Includes presets for gaming, streaming, and productivity."
+        ],
+        outro:
+          "Great for mid to high-end PCs where you want consistent high FPS and smoother multitasking."
+      },
+      "Full Manual Tweaks": {
+        title: "Full Manual Tweaks",
+        price: "$49.99 – One-time",
+        intro:
+          "Full Manual Tweaks unlocks everything: you get advanced tweak controls, custom profiles, and safety tools so you can go as deep as you want.",
+        bullets: [
+          "Access to all Xstix Tweaks modules with manual sliders/toggles.",
+          "Create, save, and switch between your own tweak profiles.",
+          "Automatic backup and restore for system and registry changes.",
+          "Recommended advanced presets for experienced power users."
+        ],
+        outro:
+          "Best for users who like to experiment, test, and squeeze every last bit of performance out of their system while staying safe."
+      }
+    };
+
+    function getPayLinkForPlan(planName) {
+      const btn = document.querySelector('button[data-plan="' + planName + '"]');
+      return btn ? btn.getAttribute("data-pay-link") || "#" : "#";
+    }
+
+    function openDetail(planName) {
+      const data = PRODUCT_DETAILS[planName];
+      if (!data) return;
+
+      currentPlan = planName;
+      currentPayLink = getPayLinkForPlan(planName);
+
+      detailTitle.textContent = data.title;
+      detailPrice.textContent = data.price;
+      detailIntro.textContent = data.intro;
+
+      detailList.innerHTML = "";
+      data.bullets.forEach((item) => {
+        const li = document.createElement("li");
+        li.textContent = item;
+        detailList.appendChild(li);
+      });
+
+      detailOutro.textContent = data.outro;
+
+      homeSection.classList.add("hidden");
+      productsGrid.classList.add("hidden");
+      productDetailSection.classList.remove("hidden");
+      window.location.hash = "";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    // "More details" links
+    document.querySelectorAll(".more-link[data-detail-plan]").forEach((el) => {
+      el.addEventListener("click", () => {
+        const planName = el.getAttribute("data-detail-plan");
+        openDetail(planName);
+      });
+    });
+
+    // Free Download in nav -> open Fast Tweaks detail
+    if (navFreeDownload) {
+      navFreeDownload.addEventListener("click", (e) => {
+        e.preventDefault();
+        openDetail("Fast Tweaks");
+      });
+    }
+
+    // Home link -> show home section
+    if (navHomeLink) {
+      navHomeLink.addEventListener("click", (e) => {
+        e.preventDefault();
+        homeSection.classList.remove("hidden");
+        productsGrid.classList.add("hidden");
+        productDetailSection.classList.add("hidden");
+        window.location.hash = "#home";
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    }
+
+    // Products link -> show products grid
+    if (navProductsLink) {
+      navProductsLink.addEventListener("click", (e) => {
+        e.preventDefault();
+        homeSection.classList.add("hidden");
+        productsGrid.classList.remove("hidden");
+        productDetailSection.classList.add("hidden");
+        window.location.hash = "#products";
+      });
+    }
+
+    // Explore Packs button on home -> show products grid
+    if (explorePacksBtn) {
+      explorePacksBtn.addEventListener("click", (e) => {
+        e.preventDefault();
+        homeSection.classList.add("hidden");
+        productsGrid.classList.remove("hidden");
+        window.location.hash = "#products";
+      });
+    }
+
+    // Back button from detail to grid
+    backToProductsBtn.addEventListener("click", () => {
+      productDetailSection.classList.add("hidden");
+      productsGrid.classList.remove("hidden");
+      homeSection.classList.add("hidden");
+      window.location.hash = "#products";
+    });
+
+    // Choose from detail view
+    detailChooseButton.addEventListener("click", () => {
+      if (!currentPlan) return;
+
+      // If it's PC Performance Tweaks, open the app directly
+      if (currentPlan === "PC Performance Tweaks" && currentPayLink.startsWith("file://")) {
+        window.location.href = currentPayLink;
+        return;
+      }
+
+      selectedPlanNameSpan.textContent = currentPlan;
+      checkoutStepForm.classList.remove("hidden");
+      checkoutStepFree.classList.add("hidden");
+      checkoutStepDiscord.classList.add("hidden");
+      emailInput.value = "";
+      modalBackdrop.classList.add("open");
+    });
+
+    // All pack buttons (open modal directly)
+    document.querySelectorAll("button[data-plan]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        currentPlan = btn.getAttribute("data-plan");
+        currentPayLink = btn.getAttribute("data-pay-link") || "#";
+        isFree = btn.getAttribute("data-is-free") === "true";
+
+        // If it's PC Performance Tweaks, open the app directly
+        if (currentPlan === "PC Performance Tweaks" && currentPayLink.startsWith("file://")) {
+          window.location.href = currentPayLink;
+          return;
+        }
+
+        selectedPlanNameSpan.textContent = currentPlan;
+        checkoutStepForm.classList.remove("hidden");
+        checkoutStepFree.classList.add("hidden");
+        checkoutStepDiscord.classList.add("hidden");
+        emailInput.value = "";
+        modalBackdrop.classList.add("open");
+      });
+    });
+
+    // Close modal
+    closeModalBtn.addEventListener("click", () => {
+      modalBackdrop.classList.remove("open");
+    });
+
+    modalBackdrop.addEventListener("click", (e) => {
+      if (e.target === modalBackdrop) {
+        modalBackdrop.classList.remove("open");
+      }
+    });
+
+    // Handle email submit -> show appropriate next step
+    checkoutForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const email = emailInput.value.trim();
+      if (!email) return;
+
+      if (isFree) {
+        // For free pack: send email via EmailJS
+        freeEmailSpan.textContent = email;
+        
+        // Send email using EmailJS
+        const templateParams = {
+          to_email: email,
+          pack_name: "Fast Tweaks",
+          download_link: "https://your-download-link.com/fast-tweaks.zip" // Update this
+        };
+
+        // TODO: Replace with your EmailJS Service ID and Template ID
+        emailjs.send('YOUR_SERVICE_ID', 'YOUR_TEMPLATE_ID', templateParams)
+          .then(function(response) {
+            console.log('Email sent successfully!', response.status, response.text);
+          }, function(error) {
+            console.log('Failed to send email:', error);
+            // Still show success to user even if email fails
+          });
+        
+        checkoutStepForm.classList.add("hidden");
+        checkoutStepFree.classList.remove("hidden");
+        checkoutStepDiscord.classList.add("hidden");
+      } else {
+        // For paid packs: show payment + Discord instructions
+        confirmEmailSpan.textContent = email;
+        confirmEmailCopySpan.textContent = email;
+        confirmPlanNameSpan.textContent = currentPlan;
+        confirmPlanNameCopySpan.textContent = currentPlan;
+
+        // Set payment link for this plan
+        payLink.href = currentPayLink;
+        payLink.textContent = "Pay for " + currentPlan;
+
+        checkoutStepForm.classList.add("hidden");
+        checkoutStepFree.classList.add("hidden");
+        checkoutStepDiscord.classList.remove("hidden");
+      }
+    });
+
+  </script>
+</body>
+</html>
